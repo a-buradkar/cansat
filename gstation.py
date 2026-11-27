@@ -24,8 +24,15 @@ while True:
     msg = str(rfm.receive(), 'ascii')
 
     if msg is not None:
-        # i, tmp, pss, x, y, z, vlt = message.split(",")
+#         i, tmp, pss, x, y, z, vlt = message.split(",")
         print(msg[:msg.index(",")], "RSSI:", rfm.rssi())
         fwrite(msg)
+        
+#         R_load = 100, R_1 = 1000, R_2 = 10000
+        vlt = msg.split(",")[-1]
+        vlt_load = vlt * (1000 + 10000) / 1000 # = 11 * vlt
+        pwr = vlt_load ** 2 / 100
+        
+        print(pwr)
 
     sleep(0.1)
